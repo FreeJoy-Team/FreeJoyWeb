@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreeJoy Web Configurator</title>
+  <link rel="icon" href="./gamepad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="browserWarning" class="banner warning hidden" role="alert"></div>
+  <div class="app-shell">
+    <button id="shade" tabindex="-1" aria-hidden="true"></button>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="./gamepad.svg" width="43" height="43" alt="">
+        <div><div class="brand-name">FREEJOY</div><div id="appSub" class="brand-sub">WEB CONFIGURATOR</div></div>
+        <button id="closeMenu" class="btn icon-btn" data-icon="close"></button>
+      </div>
+      <div class="side-section">
+        <div class="eyebrow" id="sections"></div>
+        <nav class="nav-list">
+        <button class="nav-btn active" data-tab="pins">
+          <span class="nav-label">Пины</span>
+        </button>
+        <button class="nav-btn" data-tab="buttons">
+          <span class="nav-label">Кнопки</span>
+        </button>
+        <button class="nav-btn" data-tab="axes">
+          <span class="nav-label">Оси</span>
+        </button>
+        <button class="nav-btn" data-tab="curves">
+          <span class="nav-label">Кривые осей</span>
+        </button>
+        <button class="nav-btn" data-tab="shifts">
+          <span class="nav-label">Регистры</span>
+        </button>
+        <button class="nav-btn" data-tab="encoders">
+          <span class="nav-label">Энкодеры</span>
+        </button>
+        <button class="nav-btn" data-tab="leds">
+          <span class="nav-label">Светодиоды / ШИМ</span>
+        </button>
+        <button class="nav-btn" data-tab="advanced">
+          <span class="nav-label">Доп. и Прошивка</span>
+        </button>
+      </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="eyebrow" id="profiles"></div>
+        <button id="lblOpenCfg" class="btn full" data-icon="folder" data-help-topic="Open" data-help-side="1"><span></span></button>
+        <input id="inputCfgFile" type="file" accept=".cfg,.ini" hidden />
+        <button id="btnSaveCfg" class="btn full" data-icon="save" data-help-topic="Save" data-help-side="1"><span></span></button>
+        <button id="btnResetCfg" class="btn full ghost" data-icon="reset" data-help-topic="Clear" data-help-side="1"><span></span></button>
+      </div>
+      <div class="footer-meta">
+        <span class="muted">v1.8.0b0</span>
+        <button id="btnLang" class="btn icon-btn" data-help-topic="Language" data-help-side="1"></button>
+        <button id="btnTips" class="btn icon-btn" data-icon="help"></button>
+        <button id="btnTheme" class="btn icon-btn" data-help-topic="Theme" data-help-side="1"></button>
+      </div>
+    </aside>
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn icon-btn" id="openMenu" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+          <h1 id="pageTitle" class="page-title"></h1>
+        </div>
+        <div class="topbar-right">
+          <div class="status-cluster">
+            <div class="device-info">
+              <span id="deviceMeta" data-help-topic="Device"></span>
+              <span id="statusText" class="status offline"></span>
+            </div>
+            <span id="hwBadge" class="hw-badge hidden" title=""></span>
+            <div class="rate" data-icon="pulse" data-help-topic="Packets"><span id="pktRate">0 Hz</span></div>
+          </div>
+          <div class="actions">
+            <button id="btnRead" class="btn" data-icon="read" data-help-topic="Read" disabled><span></span></button>
+            <button id="btnWrite" class="btn" data-icon="write" data-help-topic="Write" disabled><span></span></button>
+            <button id="btnConnect" class="btn primary" data-icon="plug" data-help-topic="Device"><span></span></button>
+          </div>
+        </div>
+      </header>
+      <main id="tabRoot" class="content"></main>
+    </div>
+  </div>
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <h2></h2><p></p>
+      <div class="btn-row"><button class="btn" value="cancel" autofocus></button><button class="btn danger" value="confirm"></button></div>
+    </form>
+  </dialog>
+  <div id="toastHost" class="toast-host" role="status"></div>
+  <div class="drop-overlay"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
