@@ -8,6 +8,11 @@
   unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 :root {
+  --gap: clamp(14px,1.4vw,24px);
+  --pad: clamp(16px,1.65vw,32px);
+  --bar: 78px;
+}
+[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0c1019;
   --side: #111723;
@@ -27,9 +32,27 @@
   --gold: #f8be63;
   --danger: #ff8293;
   --shadow: 0 10px 38px #0005;
-  --gap: clamp(14px,1.4vw,24px);
-  --pad: clamp(16px,1.65vw,32px);
-  --bar: 78px;
+}
+[data-theme="charcoal"] {
+  color-scheme: dark;
+  --bg: #202124;
+  --side: #292a2d;
+  --surface: #292a2d;
+  --subsurface: #242528;
+  --field: #333539;
+  --line: #3e4045;
+  --edge: #4b4e54;
+  --ink: #f0f1f3;
+  --secondary: #ced1d6;
+  --muted: #a3a9b2;
+  --accent: #a9c8fb;
+  --accent-dim: #354155;
+  --accent-ink: #182b47;
+  --violet: #c4b2eb;
+  --blue: #8ed5d1;
+  --gold: #f0c384;
+  --danger: #ff9397;
+  --shadow: 0 12px 36px #0006;
 }
 [data-theme="light"] {
   color-scheme: light;
@@ -76,7 +99,7 @@ button, select, input { transition: background-color .15s, border-color .15s, co
 .muted { color: var(--muted); font-size: 0.8125rem; }
 .icon { flex-shrink: 0; vertical-align: middle; }
 .banner.warning { padding: 8px; background: var(--surface); color: var(--gold); text-align: center; }
-.app-shell { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(222px,16.9vw,264px) minmax(0,1fr); }
+.app-shell { --sidebar-width:clamp(222px,16.9vw,264px); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--sidebar-width) minmax(0,1fr); }
 
 /* Navigation */
 .sidebar, .main-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -85,6 +108,11 @@ button, select, input { transition: background-color .15s, border-color .15s, co
 .brand-name { font-weight: 930; transform: skewX(-11deg); letter-spacing: .035em; font-size:  23px; line-height: 1.1; }
 .brand-sub { margin-top: 4px; color: var(--muted); font-weight: 650; letter-spacing: .165em; font-size:  9px; }
 [data-theme=light] .brand img { filter: brightness(.58); }
+[data-theme=charcoal] .brand img { display:none; }
+[data-theme=charcoal] .brand::before {
+  content:''; width:43px; height:43px; background:var(--accent);
+  mask: url('./gamepad.svg') center / contain no-repeat;
+}
 .side-section { padding: 28px 14px 20px; }
 .eyebrow { font-size:  10.5px; letter-spacing: .13em; color: var(--muted); font-weight: 670; text-transform: uppercase; margin: 0 12px 13px; }
 .nav-list { display: grid; gap: clamp(3px,.65vh,9px); }
@@ -103,6 +131,44 @@ button, select, input { transition: background-color .15s, border-color .15s, co
 .footer-meta { display: flex; gap: 5px; padding: 15px 18px; border-top: 1px solid var(--line); align-items: center; }
 .footer-meta span { margin-right: auto; font-size: 0.75rem; }
 #btnLang { font-size: 0.75rem; font-weight: 650; }
+.sidebar:has(#themeMenu:popover-open) #btnTheme { color:var(--accent); background:var(--accent-dim); }
+#themeMenu {
+  position:fixed; inset:auto auto 62px 12px; margin:0; padding:10px;
+  width:calc(var(--sidebar-width) - 24px); max-height:calc(100dvh - 76px);
+  border:1px solid var(--edge); border-radius:12px; background:var(--surface);
+  color:var(--ink); box-shadow:var(--shadow);
+}
+#themeHeading { font-size:.8125rem; padding:3px 6px 10px; }
+.theme-options { display:grid; gap:5px; }
+.theme-choice {
+  display:flex; align-items:center; gap:12px; padding:7px; color:var(--secondary);
+  border:1px solid transparent; border-radius:8px; font-size:.8125rem; font-weight:550;
+}
+.theme-choice:hover { background:var(--field); color:var(--ink); }
+.theme-choice[aria-pressed=true] { background:var(--accent-dim); color:var(--accent); }
+.theme-choice .icon { margin-left:auto; }
+.theme-choice[aria-pressed=false] .icon { visibility:hidden; }
+.theme-sample {
+  position:relative; width:48px; height:32px; border-radius:5px;
+  border:1px solid var(--edge); background:linear-gradient(to right,var(--field) 29%,var(--bg) 29%);
+}
+.theme-sample::before, .theme-sample::after {
+  content:''; position:absolute; border-radius:2px; left:38%; right:10%; top:21%; height:12%;
+  background:var(--accent);
+}
+.theme-sample::after { top:47%; height:32%; background:var(--line); }
+.preferences .theme-options {
+  grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%;
+}
+.preferences .theme-choice {
+  position:relative; flex-direction:column; gap:6px; border-color:var(--edge); min-width:0;
+  padding:7px; font-size:.75rem;
+}
+.preferences .theme-sample { width:100%; height:48px; }
+.preferences .theme-choice[aria-pressed=true] { border-color:var(--accent); }
+.preferences .theme-choice .icon {
+  position:absolute; right:3px; top:3px; border-radius:50%; padding:2px; background:var(--accent); color:var(--accent-ink);
+}
 #btnResetCfg { border-color: transparent; }
 #btnResetCfg:hover, #btnClearAllPins:enabled:hover { color: var(--danger); background: color-mix(in srgb,var(--danger) 9%,transparent); }
 
@@ -458,6 +524,12 @@ body.drag-over .drop-overlay { display: grid; }
   height: auto;
   display: block;
 }
+[data-theme=charcoal] .fj-tip-diagram, [data-theme=charcoal] #wiringPreviewBody .fj-tip-diagram {
+  background-color:var(--bg); border-color:var(--line);
+}
+[data-theme=charcoal] :is(.fj-tooltip, .fj-tip-badge) {
+  border-color:color-mix(in srgb,var(--accent) 35%,transparent);
+}
 .fj-tip-caption {
   font-size: 0.6875rem;
   color: #ffbc70;
@@ -561,8 +633,8 @@ body.drag-over .drop-overlay { display: grid; }
 }
 @media (max-width: 1039px) {
   :root { --bar: 66px; --pad: 16px; --gap: 14px; }
-  .app-shell { grid-template-columns: minmax(0,1fr); }
-  .sidebar { display: none; position: fixed; inset: 0 auto 0 0; width: min(305px,90%); z-index: 20; }
+  .app-shell { --sidebar-width:min(305px,90vw); grid-template-columns: minmax(0,1fr); }
+  .sidebar { display: none; position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); z-index: 20; }
   .menu-open .sidebar, #openMenu, #closeMenu { display: flex; }
   #closeMenu { margin-left: auto; }
   .menu-open #shade { display: block; position: fixed; inset: 0; z-index: 19; background: #020712aa; }

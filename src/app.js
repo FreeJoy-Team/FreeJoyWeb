@@ -44,10 +44,17 @@ function confirmReset(title, message, action, callback) {
   dialog.showModal();
 }
 
+// Keep the original storage keys for existing browser profiles.
+const themes = new Map([
+  ['dark', 'Midnight'],
+  ['light', 'Arctic'],
+  ['charcoal', 'Charcoal'],
+]);
+const savedTheme = localStorage.getItem('fj_theme');
 const state = {
   tab: 'pins',
   scale: Number(localStorage.getItem('fj_text_scale')) || 100,
-  theme: localStorage.getItem('fj_theme') || 'dark',
+  theme: themes.has(savedTheme) ? savedTheme : 'charcoal',
   config: new DeviceConfigBuffer(),
   deviceSnapshot: null,
   lastTelemetry: null,
@@ -70,12 +77,29 @@ function setScale(value) {
   localStorage.setItem('fj_text_scale', String(state.scale));
   document.documentElement.style.fontSize = state.scale + '%';
 }
-function isDark() { return state.theme === 'dark'; }
+function isDark() { return state.theme !== 'light'; }
+
+function themeChoices() {
+  return Array.from(themes, ([id, name]) => `
+    <button class="theme-choice" data-theme-choice="${id}" aria-pressed="${state.theme === id}">
+      <span class="theme-sample" data-theme="${id}" aria-hidden="true"></span>
+      ${name} ${icon('check', 16)}
+    </button>`).join('');
+}
+
+function updateThemeLabel() {
+  const title = getLang() === 'ru' ? 'Выбор темы' : 'Choose theme';
+  $('themeHeading').textContent = title;
+  $('btnTheme').title = title + ' · ' + themes.get(state.theme);
+  $('btnTheme').setAttribute('aria-label', $('btnTheme').title);
+}
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
-  $('btnTheme').innerHTML = icon(isDark() ? 'sun' : 'moon');
-  $('btnTheme').title = isDark() ? 'Светлая тема / Light' : 'Тёмная тема / Dark';
+  updateThemeLabel();
+  for (const button of document.querySelectorAll('[data-theme-choice]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === state.theme));
+  }
 }
 
 function showToast(msg, type = 'info') {
@@ -121,6 +145,7 @@ function handleDisconnected() {
 }
 
 function updateNavLabels() {
+  updateThemeLabel();
   $('appSub').textContent = t('appSub');
   const ru = getLang() === 'ru';
   document.documentElement.lang = getLang();
@@ -226,6 +251,7 @@ function makeCtx() {
     flasher,
     state,
     isDark,
+    themeChoices,
     onChange: () => {
       updateTopBar();
       renderActiveTab();
@@ -439,11 +465,25 @@ $('btnTips').addEventListener('click', () => {
   );
 });
 
-$('btnTheme').addEventListener('click', () => {
-  state.theme = isDark() ? 'light' : 'dark';
+$('themeOptions').innerHTML = themeChoices();
+$('themeMenu').addEventListener('beforetoggle', event => {
+  if (event.newState === 'open') hideTooltipNow();
+});
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-theme-choice]');
+  if (!button) return;
+  if ($('themeMenu').contains(button)) {
+    $('themeMenu').hidePopover();
+    $('btnTheme').focus({ preventScroll: true });
+  }
+  const next = button.dataset.themeChoice;
+  if (state.theme === next || !themes.has(next)) return;
+  const wasDark = isDark();
+  state.theme = next;
   localStorage.setItem('fj_theme', state.theme);
   applyTheme();
-  renderActiveTab();
+  // Only pin assignments use inline colours that depend on the colour scheme.
+  if (state.tab === 'pins' && wasDark !== isDark()) renderActiveTab();
 });
 
 $('btnLang').addEventListener('click', () => {
@@ -470,7 +510,7 @@ matchMedia('(max-width: 720px)').addEventListener('change', () => {
 narrow.addEventListener('change', () => setMenu(false));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && document.body.classList.contains('menu-open')
-      && !$('confirmDialog').open) $('closeMenu').click();
+      && !$('confirmDialog').open && !$('themeMenu').matches(':popover-open')) $('closeMenu').click();
 });
 setMenu(false);
 
@@ -498,7 +538,7 @@ if (!FreeJoyWebHID.isSupported()) {
 
 initTooltipSystem(() => state.config);
 setScale(state.scale);
-applyTheme();
+document.documentElement.dataset.theme = state.theme;
 syncTipsBtn();
 updateNavLabels();
 updateTopBar();

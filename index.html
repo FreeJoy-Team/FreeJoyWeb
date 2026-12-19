@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="charcoal">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,7 +57,11 @@
         <span class="muted">v1.8.0b0</span>
         <button id="btnLang" class="btn icon-btn" data-help-topic="Language" data-help-side="1"></button>
         <button id="btnTips" class="btn icon-btn" data-icon="help"></button>
-        <button id="btnTheme" class="btn icon-btn" data-help-topic="Theme" data-help-side="1"></button>
+        <button id="btnTheme" class="btn icon-btn" data-icon="palette" popovertarget="themeMenu"></button>
+      </div>
+      <div id="themeMenu" popover aria-labelledby="themeHeading">
+        <h2 id="themeHeading"></h2>
+        <div id="themeOptions" class="theme-options"></div>
       </div>
     </aside>
     <div class="main-col">

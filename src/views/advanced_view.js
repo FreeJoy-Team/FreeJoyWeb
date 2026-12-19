@@ -128,12 +128,9 @@ export function renderAdvancedView(container, ctx) {
             <button data-language="en" aria-pressed="${!ru}">English</button>
           </div>
         </div>
-        <div class="pref-row">
-          <span data-help-topic="Theme">${ru ? 'Тема' : 'Theme'}</span>
-          <div class="segmented">
-            <button data-theme-choice="dark" aria-pressed="${ctx.isDark()}">${icon('moon',16)} ${ru ? 'Тёмная' : 'Dark'}</button>
-            <button data-theme-choice="light" aria-pressed="${!ctx.isDark()}">${icon('sun',16)} ${ru ? 'Светлая' : 'Light'}</button>
-          </div>
+        <div class="pref-row" role="group" aria-labelledby="themeLabel">
+          <span id="themeLabel" data-help-topic="Theme">${ru ? 'Тема' : 'Theme'}</span>
+          <div class="theme-options">${ctx.themeChoices()}</div>
         </div>
         <label class="pref-row">${ru ? 'Размер текста' : 'Text size'}
           <select id="textScale">${[100,110,120].map(v=>`<option value="${v}" ${v===state.scale ? 'selected':''}>${v}%</option>`).join('')}</select>
@@ -198,10 +195,10 @@ export function renderAdvancedView(container, ctx) {
   `;
 
   container.querySelector('#advLogBox').textContent = state.logLines.join('\n');
-  for (const change of container.querySelectorAll('[data-language], [data-theme-choice]')) {
+  for (const change of container.querySelectorAll('[data-language]')) {
     change.onclick = () => {
       if (change.getAttribute('aria-pressed') === 'false') {
-        document.getElementById(change.dataset.language ? 'btnLang' : 'btnTheme').click();
+        document.getElementById('btnLang').click();
       }
     };
   }

@@ -1809,13 +1809,13 @@ export const TOPIC_HELP = {
     "diagram": null,
     "en": {
       "title": "Appearance",
-      "meaning": "Switches the configurator between light and dark themes.",
-      "next": "Choose the theme that is easier to read in your lighting."
+      "meaning": "Choose Midnight for deep blue, Arctic for light surfaces or Charcoal for neutral greys.",
+      "next": "Your browser remembers the theme. Use the palette icon in the sidebar to change it from any tab."
     },
     "ru": {
       "title": "Оформление",
-      "meaning": "Переключает светлую и тёмную темы конфигуратора.",
-      "next": "Выберите тему, которую удобнее читать при вашем освещении."
+      "meaning": "Midnight — тёмно-синяя тема, Arctic — светлая, Charcoal — графитовая.",
+      "next": "Браузер запоминает выбор. Значок палитры внизу боковой панели открывает список тем на любой вкладке."
     }
   },
   "Font": {
